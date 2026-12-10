@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urdu Language Learning Cards • Cultural Festival</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green-dark: #01411C;
+      --green-mid: #116530;
+      --gold: #D4AF37;
+      --gold-light: #F3E5AB;
+      --red-accent: #B22222;
+      --blue-english: #1A4B8C;
+      --cream-bg: #FCF9F0;
+      --page-bg: #F4EFE4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+      background-color: var(--page-bg);
+      background-image: radial-gradient(#d4af3733 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #222;
+      padding-bottom: 56px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 28px 16px 24px;
+      border-bottom: 5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .flag-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid var(--gold);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      color: var(--gold-light);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .top-action-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      padding: 7px 15px;
+      border-radius: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .top-action-btn:hover {
+      background: var(--gold);
+      color: var(--green-dark);
+    }
+
+    .controls {
+      max-width: 1150px;
+      margin: 20px auto 10px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 25px;
+      border: 2px solid var(--gold);
+      background: #fff;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .search-box input:focus {
+      border-color: var(--green-dark);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: #fff;
+      border: 1.5px solid var(--green-dark);
+      color: var(--green-dark);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--green-dark);
+      color: #fff;
+    }
+
+    .cards-grid {
+      max-width: 1150px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--cream-bg);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border: 3px solid var(--green-dark);
+      outline: 3px solid var(--gold);
+      outline-offset: -7px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card.highlight {
+      box-shadow: 0 0 0 4px var(--gold), 0 10px 22px rgba(1, 65, 28, 0.25);
+    }
+
+    .card-inner {
+      border: 1.5px solid var(--red-accent);
+      border-radius: 8px;
+      padding: 16px 14px 18px;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at top, #ffffff 0%, #fcf9f0 100%);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .mini-flag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+      overflow: hidden;
+      height: 18px;
+      width: 27px;
+    }
+
+    .mini-flag-white {
+      width: 28%;
+      height: 100%;
+      background: #fff;
+    }
+
+    .mini-flag-green {
+      width: 72%;
+      height: 100%;
+      background: var(--green-dark);
+      color: #fff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .category-pill {
+      background: var(--green-dark);
+      color: var(--gold-light);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .urdu-word {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: #111;
+      line-height: 2.1;
+      margin: 6px 0 2px;
+      direction: rtl;
+    }
+
+    .pronunciation {
+      font-size: 0.92rem;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .pronunciation strong {
+      color: #111;
+    }
+
+    .english-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--blue-english);
+      margin-bottom: 4px;
+    }
+
+    .chinese-text {
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--red-accent);
+      margin-bottom: 16px;
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: auto;
+    }
+
+    .listen-btn {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 3px 8px rgba(1, 65, 28, 0.25);
+      transition: all 0.2s ease;
+    }
+
+    .listen-btn:hover {
+      background: var(--green-dark);
+      transform: scale(1.03);
+    }
+
+    .listen-btn.playing {
+      background: var(--red-accent);
+      border-color: #fff;
+    }
+
+    .slow-btn {
+      background: #fff;
+      color: var(--green-dark);
+      border: 1.5px solid var(--green-dark);
+      padding: 9px 12px;
+      border-radius: 25px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .slow-btn:hover {
+      background: var(--gold-light);
+    }
+
+    .voice-notice {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #666;
+      margin-top: 24px;
+      padding: 0 16px;
+    }
+
+    /* QR Modal */
+    .qr-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .qr-modal.open {
+      display: flex;
+    }
+
+    .qr-box {
+      background: var(--cream-bg);
+      border: 3px solid var(--green-dark);
+      outline: 3px solid var(--gold);
+      outline-offset: -7px;
+      border-radius: 14px;
+      padding: 24px 20px;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .qr-box h2 {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .qr-box p {
+      font-size: 0.85rem;
+      color: #444;
+      margin-bottom: 14px;
+    }
+
+    .qr-box img {
+      width: 210px;
+      height: 210px;
+      border: 2px solid var(--gold);
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px;
+      margin: 0 auto 14px;
+      display: block;
+    }
+
+    .close-qr-btn {
+      background: var(--green-dark);
+      color: #fff;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 480px) {
+      header h1 { font-size: 1.35rem; }
+      .urdu-word { font-size: 2.1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="flag-badge">🇵🇰 Pakistan Cultural Festival • Interactive Audio Guide</div>
+    <h1>Urdu Language Learning Cards</h1>
+    <p>Tap <strong>Listen</strong> on any card to hear the Urdu pronunciation • 点击收听乌尔都语发音</p>
+    <div class="header-actions">
+      <button type="button" class="top-action-btn" id="randomCardBtn">🎲 Random Phrase</button>
+      <button type="button" class="top-action-btn" id="openQrBtn">📱 Booth QR Code</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search English, Urdu, Chinese, or pronunciation..." />
+    </div>
+    <div class="filter-tabs" id="filterTabs">
+      <button type="button" class="filter-btn active" data-category="ALL">All (32)</button>
+      <button type="button" class="filter-btn" data-category="BASIC GREETINGS">Basic Greetings</button>
+      <button type="button" class="filter-btn" data-category="COMMON EXPRESSIONS">Common Expressions</button>
+      <button type="button" class="filter-btn" data-category="PAKISTAN CULTURE">Pakistan Culture</button>
+      <button type="button" class="filter-btn" data-category="FOOD">Food</button>
+      <button type="button" class="filter-btn" data-category="FOR VISITORS">For Visitors</button>
+      <button type="button" class="filter-btn" data-category="EXTRA COMMON WORDS">Extra Words</button>
+    </div>
+  </div>
+
+  <main class="cards-grid" id="cardsGrid"></main>
+
+  <p class="voice-notice" id="voiceNotice">
+    Tip: Make sure your phone is not on Silent Mode to hear the audio pronunciation.
+  </p>
+
+  <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="qr-box">
+      <h2 id="qrTitle">Scan to Learn Urdu</h2>
+      <p>Share this QR code on your festival table stand so visitors can open the cards on their phones.</p>
+      <img id="qrImage" alt="QR Code for Urdu Language Learning Cards" />
+      <button type="button" class="close-qr-btn" id="closeQrBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const cardsData = [
+      { id: 1, category: "BASIC GREETINGS", urdu: "السلام علیکم", pron: "Assalam-o-Alaikum", english: "Hello / Peace be upon you", chinese: "你好 / 愿平安与你同在" },
+      { id: 2, category: "BASIC GREETINGS", urdu: "وعلیکم السلام", pron: "Wa Alaikum Assalam", english: "Peace be upon you too", chinese: "愿平安也与你同在" },
+      { id: 3, category: "BASIC GREETINGS", urdu: "شکریہ", pron: "Shukriya", english: "Thank You", chinese: "谢谢" },
+      { id: 4, category: "BASIC GREETINGS", urdu: "خوش آمدید", pron: "Khush Aamdeed", english: "Welcome", chinese: "欢迎" },
+      { id: 5, category: "BASIC GREETINGS", urdu: "خدا حافظ", pron: "Khuda Hafiz", english: "Goodbye", chinese: "再见" },
+
+      { id: 6, category: "COMMON EXPRESSIONS", urdu: "جی ہاں", pron: "Jee Haan", english: "Yes", chinese: "是" },
+      { id: 7, category: "COMMON EXPRESSIONS", urdu: "نہیں", pron: "Nahin", english: "No", chinese: "不" },
+      { id: 8, category: "COMMON EXPRESSIONS", urdu: "براہ کرم", pron: "Bara-e-Karam", english: "Please", chinese: "请" },
+      { id: 9, category: "COMMON EXPRESSIONS", urdu: "معاف کیجیے", pron: "Maaf Kijiye", english: "Excuse Me / Sorry", chinese: "对不起 / 劳驾" },
+      { id: 10, category: "COMMON EXPRESSIONS", urdu: "آپ کیسے ہیں؟", pron: "Aap Kaisay Hain?", english: "How are you?", chinese: "你好吗？" },
+
+      { id: 11, category: "PAKISTAN CULTURE", urdu: "پاکستان", pron: "Pakistan", english: "Pakistan", chinese: "巴基斯坦" },
+      { id: 12, category: "PAKISTAN CULTURE", urdu: "دوست", pron: "Dost", english: "Friend", chinese: "朋友" },
+      { id: 13, category: "PAKISTAN CULTURE", urdu: "خاندان", pron: "Khandaan", english: "Family", chinese: "家庭" },
+      { id: 14, category: "PAKISTAN CULTURE", urdu: "محبت", pron: "Mohabbat", english: "Love", chinese: "爱" },
+      { id: 15, category: "PAKISTAN CULTURE", urdu: "ثقافت", pron: "Saqafat", english: "Culture", chinese: "文化" },
+
+      { id: 16, category: "FOOD", urdu: "چائے", pron: "Chai", english: "Tea", chinese: "茶" },
+      { id: 17, category: "FOOD", urdu: "بریانی", pron: "Biryani", english: "Biryani", chinese: "印度香饭 / 巴基斯坦香饭" },
+      { id: 18, category: "FOOD", urdu: "پانی", pron: "Pani", english: "Water", chinese: "水" },
+
+      { id: 19, category: "FOR VISITORS", urdu: "مجھے اردو پسند ہے", pron: "Mujhe Urdu Pasand Hai", english: "I like Urdu", chinese: "我喜欢乌尔都语" },
+      { id: 20, category: "FOR VISITORS", urdu: "پاکستان زندہ باد", pron: "Pakistan Zindabad", english: "Long Live Pakistan", chinese: "巴基斯坦万岁" },
+
+      { id: 21, category: "EXTRA COMMON WORDS", urdu: "صبح بخیر", pron: "Subah Khair", english: "Good Morning", chinese: "早上好 / 早安" },
+      { id: 22, category: "EXTRA COMMON WORDS", urdu: "یہ کتنے کا ہے؟", pron: "Yeh kitnay ka hai?", english: "How much is this?", chinese: "这个多少钱？" },
+      { id: 23, category: "EXTRA COMMON WORDS", urdu: "لذیذ", pron: "Lazeez", english: "Delicious / Tasty", chinese: "好吃 / 美味" },
+      { id: 24, category: "EXTRA COMMON WORDS", urdu: "بہت اچھا", pron: "Bohat Acha", english: "Very Good / Great", chinese: "很好" },
+      { id: 25, category: "EXTRA COMMON WORDS", urdu: "خوبصورت", pron: "Khoobsurat", english: "Beautiful", chinese: "漂亮 / 美丽" },
+      { id: 26, category: "EXTRA COMMON WORDS", urdu: "بہت بہت شکریہ", pron: "Bohat Bohat Shukriya", english: "Thank You Very Much", chinese: "非常感谢" },
+      { id: 27, category: "EXTRA COMMON WORDS", urdu: "کہاں ہے؟", pron: "Kahan hai?", english: "Where is...?", chinese: "...在哪里？" },
+      { id: 28, category: "EXTRA COMMON WORDS", urdu: "کوئی بات نہیں", pron: "Koi Baat Nahin", english: "You're Welcome / No problem", chinese: "不客气 / 没关系" },
+      { id: 29, category: "EXTRA COMMON WORDS", urdu: "شب بخیر", pron: "Shab Khair", english: "Good Night", chinese: "晚安" },
+      { id: 30, category: "EXTRA COMMON WORDS", urdu: "یہ کیا ہے؟", pron: "Yeh kya hai?", english: "What is this?", chinese: "这是什么？" },
+      { id: 31, category: "EXTRA COMMON WORDS", urdu: "پھر ملیں گے", pron: "Phir milenge", english: "See you again", chinese: "再见 / 回头见" },
+      { id: 32, category: "EXTRA COMMON WORDS", urdu: "مبارک ہو", pron: "Mubarak Ho", english: "Congratulations", chinese: "恭喜 / 祝贺" }
+    ];
+
+    const grid = document.getElementById("cardsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const voiceNotice = document.getElementById("voiceNotice");
+    const qrModal = document.getElementById("qrModal");
+    const qrImage = document.getElementById("qrImage");
+
+    let activeCategory = "ALL";
+    let voices = [];
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      voices = window.speechSynthesis.getVoices();
+      const hasIndicVoice = voices.some(v =>
+        v.lang.toLowerCase().startsWith("ur") || v.lang.toLowerCase().startsWith("hi")
+      );
+      if (voices.length > 0 && !hasIndicVoice) {
+        voiceNotice.textContent =
+          "Tip: Turn off Silent Mode. If your device has no Urdu/Hindi voice installed, pronunciation uses your browser's default speech voice.";
+      }
+    }
+
+    loadVoices();
+    if ("speechSynthesis" in window && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakUrdu(urduText, btnElement, rate = 0.9) {
+      if (!("speechSynthesis" in window)) {
+        alert("Sorry, your browser does not support audio pronunciation.");
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(urduText);
+
+      const preferredVoice =
+        voices.find(v => v.lang === "ur-PK") ||
+        voices.find(v => v.lang.toLowerCase().startsWith("ur")) ||
+        voices.find(v => v.lang === "hi-IN") ||
+        voices.find(v => v.lang.toLowerCase().startsWith("hi"));
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+        utterance.lang = preferredVoice.lang;
+      } else {
+        utterance.lang = "ur-PK";
+      }
+
+      utterance.rate = rate;
+      utterance.pitch = 1;
+
+      document.querySelectorAll(".listen-btn").forEach(b => b.classList.remove("playing"));
+      if (btnElement) btnElement.classList.add("playing");
+
+      utterance.onend = () => {
+        if (btnElement) btnElement.classList.remove("playing");
+      };
+      utterance.onerror = () => {
+        if (btnElement) btnElement.classList.remove("playing");
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function renderCards() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = cardsData.filter(card => {
+        const matchesCat = activeCategory === "ALL" || card.category === activeCategory;
+        const matchesQuery =
+          card.urdu.includes(query) ||
+          card.pron.toLowerCase().includes(query) ||
+          card.english.toLowerCase().includes(query) ||
+          card.chinese.includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      grid.innerHTML = filtered.map(card => `
+        <article class="card" data-id="${card.id}">
+          <div class="card-inner">
+            <div class="card-top">
+              <div class="mini-flag" title="Pakistan">
+                <div class="mini-flag-white"></div>
+                <div class="mini-flag-green">☪</div>
+              </div>
+              <span class="category-pill">${card.category} • #${String(card.id).padStart(2, '0')}</span>
+            </div>
+
+            <div class="urdu-word" lang="ur">${card.urdu}</div>
+            <div class="pronunciation">Pronunciation: <strong>${card.pron}</strong></div>
+            <div class="english-text">${card.english}</div>
+            <div class="chinese-text" lang="zh">${card.chinese}</div>
+
+            <div class="audio-controls">
+              <button type="button" class="listen-btn" onclick="speakUrdu('${card.urdu.replace(/'/g, "\\'")}', this, 0.9)">
+                🔊 Listen
+              </button>
+              <button type="button" class="slow-btn" title="Listen Slowly" onclick="speakUrdu('${card.urdu.replace(/'/g, "\\'")}', this.previousElementSibling, 0.55)">
+                🐢 Slow
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("randomCardBtn").addEventListener("click", () => {
+      activeCategory = "ALL";
+      searchInput.value = "";
+      filterButtons.forEach(b => b.classList.toggle("active", b.dataset.category === "ALL"));
+      renderCards();
+
+      const randomCard = cardsData[Math.floor(Math.random() * cardsData.length)];
+      const el = document.querySelector(`.card[data-id="${randomCard.id}"]`);
+      document.querySelectorAll(".card.highlight").forEach(c => c.classList.remove("highlight"));
+      if (el) {
+        el.classList.add("highlight");
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        const listenBtn = el.querySelector(".listen-btn");
+        speakUrdu(randomCard.urdu, listenBtn, 0.9);
+      }
+    });
+
+    document.getElementById("openQrBtn").addEventListener("click", () => {
+      const targetUrl = encodeURIComponent(window.location.href);
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${targetUrl}`;
+      qrModal.classList.add("open");
+    });
+
+    document.getElementById("closeQrBtn").addEventListener("click", () => {
+      qrModal.classList.remove("open");
+    });
+
+    qrModal.addEventListener("click", (e) => {
+      if (e.target === qrModal) qrModal.classList.remove("open");
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.category;
+        renderCards();
+      });
+    });
+
+    searchInput.addEventListener("input", renderCards);
+    renderCards();
+  </script>
+</body>
+</html>
