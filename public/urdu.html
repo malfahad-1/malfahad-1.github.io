@@ -508,7 +508,7 @@
       { id: 47, category: "DESCRIPTIONS & POLITE", urdu: "نیا", pron: "Naya", english: "New", chinese: "新的" },
       { id: 48, category: "DESCRIPTIONS & POLITE", urdu: "آسان", pron: "Aasaan", english: "Easy", chinese: "简单的 / 容易的" }
     ];
-
+document.querySelector('.filter-btn[data-category="ALL"]').textContent = `All (${cardsData.length})`;
     const grid = document.getElementById("cardsGrid");
     const searchInput = document.getElementById("searchInput");
     const filterButtons = document.querySelectorAll(".filter-btn");
