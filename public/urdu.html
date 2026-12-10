@@ -332,8 +332,8 @@
       padding: 0 16px;
     }
 
-    /* QR Modal */
-    .qr-modal {
+    /* Modals */
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
@@ -344,30 +344,30 @@
       padding: 16px;
     }
 
-    .qr-modal.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .qr-box {
+    .modal-box {
       background: var(--cream-bg);
       border: 3px solid var(--green-dark);
       outline: 3px solid var(--gold);
       outline-offset: -7px;
       border-radius: 14px;
       padding: 24px 20px;
-      max-width: 340px;
+      max-width: 420px;
       width: 100%;
       text-align: center;
     }
 
-    .qr-box h2 {
-      font-size: 1.15rem;
+    .modal-box h2 {
+      font-size: 1.2rem;
       color: var(--green-dark);
       margin-bottom: 6px;
     }
 
-    .qr-box p {
-      font-size: 0.85rem;
+    .modal-box p {
+      font-size: 0.86rem;
       color: #444;
       margin-bottom: 14px;
     }
@@ -383,7 +383,7 @@
       display: block;
     }
 
-    .close-qr-btn {
+    .close-modal-btn {
       background: var(--green-dark);
       color: #fff;
       border: none;
@@ -391,6 +391,81 @@
       border-radius: 20px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    /* Quiz Styling */
+    .quiz-progress {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-english);
+      margin-bottom: 8px;
+    }
+
+    .quiz-urdu {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #111;
+      line-height: 2;
+      direction: rtl;
+      margin-bottom: 4px;
+    }
+
+    .quiz-pron {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #444;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .quiz-option-btn {
+      background: #fff;
+      border: 1.5px solid var(--green-dark);
+      color: #222;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      background: var(--gold-light);
+    }
+
+    .quiz-option-btn.correct {
+      background: #d8f3dc;
+      border-color: var(--green-dark);
+      color: var(--green-dark);
+    }
+
+    .quiz-option-btn.wrong {
+      background: #fde2e4;
+      border-color: var(--red-accent);
+      color: var(--red-accent);
+    }
+
+    .quiz-feedback {
+      min-height: 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .quiz-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     @media (max-width: 480px) {
@@ -406,6 +481,7 @@
     <h1>Urdu Language Learning Cards</h1>
     <p>Tap <strong>Listen</strong> on any card to hear the Urdu pronunciation • 点击收听乌尔都语发音</p>
     <div class="header-actions">
+      <button type="button" class="top-action-btn" id="openQuizBtn">🎯 5-Question Quiz</button>
       <button type="button" class="top-action-btn" id="randomCardBtn">🎲 Random Phrase</button>
       <button type="button" class="top-action-btn" id="openQrBtn">📱 Booth QR Code</button>
     </div>
@@ -416,7 +492,7 @@
       <input type="text" id="searchInput" placeholder="Search English, Urdu, Chinese, or pronunciation..." />
     </div>
     <div class="filter-tabs" id="filterTabs">
-      <button type="button" class="filter-btn active" data-category="ALL">All (32)</button>
+      <button type="button" class="filter-btn active" data-category="ALL">All (48)</button>
       <button type="button" class="filter-btn" data-category="BASIC GREETINGS">Basic Greetings</button>
       <button type="button" class="filter-btn" data-category="COMMON EXPRESSIONS">Common Expressions</button>
       <button type="button" class="filter-btn" data-category="PAKISTAN CULTURE">Pakistan Culture</button>
@@ -436,12 +512,30 @@
     Tip: Make sure your phone is not on Silent Mode to hear the audio pronunciation.
   </p>
 
-  <div class="qr-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
-    <div class="qr-box">
+  <!-- QR Modal -->
+  <div class="modal-backdrop qr-box" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-box">
       <h2 id="qrTitle">Scan to Learn Urdu</h2>
       <p>Share this QR code on your festival table stand so visitors can open the cards on their phones.</p>
       <img id="qrImage" alt="QR Code for Urdu Language Learning Cards" />
-      <button type="button" class="close-qr-btn" id="closeQrBtn">Close</button>
+      <button type="button" class="close-modal-btn" id="closeQrBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Mini Quiz Modal -->
+  <div class="modal-backdrop" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="modal-box">
+      <h2 id="quizTitle">Festival Urdu Challenge</h2>
+      <div class="quiz-progress" id="quizProgress">Question 1 of 5 • Score: 0</div>
+      <div class="quiz-urdu" id="quizUrdu" lang="ur"></div>
+      <div class="quiz-pron" id="quizPron"></div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <div class="quiz-actions">
+        <button type="button" class="slow-btn" id="quizAudioBtn">🔊 Hear Clue</button>
+        <button type="button" class="listen-btn" id="nextQuizBtn" style="display:none;">Next Question →</button>
+        <button type="button" class="close-modal-btn" id="closeQuizBtn">Close</button>
+      </div>
     </div>
   </div>
 
@@ -483,32 +577,31 @@
       { id: 29, category: "EXTRA COMMON WORDS", urdu: "شب بخیر", pron: "Shab Khair", english: "Good Night", chinese: "晚安" },
       { id: 30, category: "EXTRA COMMON WORDS", urdu: "یہ کیا ہے؟", pron: "Yeh kya hai?", english: "What is this?", chinese: "这是什么？" },
       { id: 31, category: "EXTRA COMMON WORDS", urdu: "پھر ملیں گے", pron: "Phir milenge", english: "See you again", chinese: "再见 / 回头见" },
-      { id: 32, category: "EXTRA COMMON WORDS", urdu: "مبارک ہو", pron: "Mubarak Ho", english: "Congratulations", chinese: "恭喜 / 祝贺" }
-      // Hospitality & Festival (33-36)
+      { id: 32, category: "EXTRA COMMON WORDS", urdu: "مبارک ہو", pron: "Mubarak Ho", english: "Congratulations", chinese: "恭喜 / 祝贺" },
+
       { id: 33, category: "HOSPITALITY & FESTIVAL", urdu: "بِسْمِ اللہ", pron: "Bismillah", english: "Let's begin / Welcome to eat", chinese: "开始吧 / 请享用" },
       { id: 34, category: "HOSPITALITY & FESTIVAL", urdu: "مزے دار", pron: "Mazaydaar", english: "Tasty / Flavorful", chinese: "味道很好 / 美味" },
       { id: 35, category: "HOSPITALITY & FESTIVAL", urdu: "مہمان", pron: "Mehmaan", english: "Guest", chinese: "客人 / 嘉宾" },
       { id: 36, category: "HOSPITALITY & FESTIVAL", urdu: "مٹھائی", pron: "Mithai", english: "Sweets / Traditional dessert", chinese: "甜点 / 传统点心" },
 
-      // Directions & Places (37-40)
       { id: 37, category: "DIRECTIONS & PLACES", urdu: "اِدھر آئیے", pron: "Idhar Aiye", english: "Please come this way", chinese: "请这边来" },
       { id: 38, category: "DIRECTIONS & PLACES", urdu: "قریب", pron: "Qareeb", english: "Nearby / Close", chinese: "附近 / 近" },
       { id: 39, category: "DIRECTIONS & PLACES", urdu: "بازار", pron: "Bazaar", english: "Market", chinese: "集市 / 市场" },
       { id: 40, category: "DIRECTIONS & PLACES", urdu: "گھر", pron: "Ghar", english: "Home", chinese: "家" },
 
-      // Numbers & Time (41-44)
       { id: 41, category: "NUMBERS & TIME", urdu: "ایک", pron: "Aik", english: "One (1)", chinese: "一 (1)" },
       { id: 42, category: "NUMBERS & TIME", urdu: "دو", pron: "Do", english: "Two (2)", chinese: "二 / 两 (2)" },
       { id: 43, category: "NUMBERS & TIME", urdu: "آج", pron: "Aaj", english: "Today", chinese: "今天" },
       { id: 44, category: "NUMBERS & TIME", urdu: "ابھی", pron: "Abhi", english: "Now / Right now", chinese: "现在" },
 
-      // Descriptions & Polite (45-48)
       { id: 45, category: "DESCRIPTIONS & POLITE", urdu: "مہربانی", pron: "Meharbani", english: "Kindness / Please do", chinese: "客气 / 多谢关照" },
       { id: 46, category: "DESCRIPTIONS & POLITE", urdu: "زبردست", pron: "Zabardast", english: "Awesome / Fantastic", chinese: "太棒了 / 极好" },
       { id: 47, category: "DESCRIPTIONS & POLITE", urdu: "نیا", pron: "Naya", english: "New", chinese: "新的" },
       { id: 48, category: "DESCRIPTIONS & POLITE", urdu: "آسان", pron: "Aasaan", english: "Easy", chinese: "简单的 / 容易的" }
     ];
-document.querySelector('.filter-btn[data-category="ALL"]').textContent = `All (${cardsData.length})`;
+
+    document.querySelector('.filter-btn[data-category="ALL"]').textContent = `All (${cardsData.length})`;
+
     const grid = document.getElementById("cardsGrid");
     const searchInput = document.getElementById("searchInput");
     const filterButtons = document.querySelectorAll(".filter-btn");
@@ -616,6 +709,7 @@ document.querySelector('.filter-btn[data-category="ALL"]').textContent = `All ($
       `).join("");
     }
 
+    // Random Phrase
     document.getElementById("randomCardBtn").addEventListener("click", () => {
       activeCategory = "ALL";
       searchInput.value = "";
@@ -633,6 +727,7 @@ document.querySelector('.filter-btn[data-category="ALL"]').textContent = `All ($
       }
     });
 
+    // QR Modal
     document.getElementById("openQrBtn").addEventListener("click", () => {
       const targetUrl = encodeURIComponent(window.location.href);
       qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${targetUrl}`;
@@ -645,6 +740,131 @@ document.querySelector('.filter-btn[data-category="ALL"]').textContent = `All ($
 
     qrModal.addEventListener("click", (e) => {
       if (e.target === qrModal) qrModal.classList.remove("open");
+    });
+
+    // 5-Question Mini Quiz Game
+    const quizModal = document.getElementById("quizModal");
+    const quizProgress = document.getElementById("quizProgress");
+    const quizUrdu = document.getElementById("quizUrdu");
+    const quizPron = document.getElementById("quizPron");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const nextQuizBtn = document.getElementById("nextQuizBtn");
+    const quizAudioBtn = document.getElementById("quizAudioBtn");
+
+    const TOTAL_QUESTIONS = 5;
+    let quizPool = [];
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let currentTargetCard = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      quizPool = shuffleArray(cardsData).slice(0, TOTAL_QUESTIONS);
+      currentQIndex = 0;
+      quizScore = 0;
+      renderQuizQuestion();
+      quizModal.classList.add("open");
+    }
+
+    function renderQuizQuestion() {
+      quizFeedback.textContent = "";
+      nextQuizBtn.style.display = "none";
+      quizOptions.innerHTML = "";
+
+      if (currentQIndex >= TOTAL_QUESTIONS) {
+        quizProgress.textContent = `Finished! • Score: ${quizScore} / ${TOTAL_QUESTIONS}`;
+        quizUrdu.textContent = quizScore >= 4 ? "زبردست!" : "شکریہ!";
+        quizPron.textContent = quizScore >= 4 ? "Zabardast! Great job!" : "Shukriya! Keep practicing!";
+        quizFeedback.textContent =
+          quizScore === TOTAL_QUESTIONS
+            ? "Perfect score! You're ready for the cultural festival."
+            : "Tap 'Play Again' for a fresh 5-question round.";
+        nextQuizBtn.textContent = "🔄 Play Again";
+        nextQuizBtn.style.display = "inline-flex";
+        return;
+      }
+
+      currentTargetCard = quizPool[currentQIndex];
+      const distractors = shuffleArray(
+        cardsData.filter(item => item.id !== currentTargetCard.id)
+      ).slice(0, 3);
+      const choices = shuffleArray([currentTargetCard, ...distractors]);
+
+      quizProgress.textContent = `Question ${currentQIndex + 1} of ${TOTAL_QUESTIONS} • Score: ${quizScore}`;
+      quizUrdu.textContent = currentTargetCard.urdu;
+      quizPron.textContent = currentTargetCard.pron;
+      nextQuizBtn.textContent = currentQIndex + 1 === TOTAL_QUESTIONS ? "See Score →" : "Next Question →";
+
+      choices.forEach(choice => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option-btn";
+        btn.textContent = `${choice.english} — ${choice.chinese}`;
+        btn.addEventListener("click", () => handleQuizAnswer(btn, choice.id === currentTargetCard.id));
+        quizOptions.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(clickedBtn, isCorrect) {
+      const optionButtons = quizOptions.querySelectorAll(".quiz-option-btn");
+      optionButtons.forEach(b => (b.disabled = true));
+
+      if (isCorrect) {
+        quizScore++;
+        clickedBtn.classList.add("correct");
+        quizFeedback.style.color = "var(--green-dark)";
+        quizFeedback.textContent = `✓ Correct! "${currentTargetCard.pron}" = ${currentTargetCard.english}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        optionButtons.forEach(b => {
+          if (b.textContent.startsWith(`${currentTargetCard.english} —`)) {
+            b.classList.add("correct");
+          }
+        });
+        quizFeedback.style.color = "var(--red-accent)";
+        quizFeedback.textContent = `Not quite — "${currentTargetCard.pron}" means "${currentTargetCard.english}".`;
+      }
+
+      quizProgress.textContent = `Question ${Math.min(currentQIndex + 1, TOTAL_QUESTIONS)} of ${TOTAL_QUESTIONS} • Score: ${quizScore}`;
+      currentQIndex++;
+      nextQuizBtn.style.display = "inline-flex";
+    }
+
+    document.getElementById("openQuizBtn").addEventListener("click", startQuiz);
+
+    nextQuizBtn.addEventListener("click", () => {
+      if (currentQIndex > TOTAL_QUESTIONS) {
+        startQuiz();
+      } else {
+        renderQuizQuestion();
+      }
+    });
+
+    quizAudioBtn.addEventListener("click", () => {
+      if (currentTargetCard) {
+        speakUrdu(currentTargetCard.urdu, quizAudioBtn, 0.85);
+      }
+    });
+
+    document.getElementById("closeQuizBtn").addEventListener("click", () => {
+      window.speechSynthesis.cancel();
+      quizModal.classList.remove("open");
+    });
+
+    quizModal.addEventListener("click", (e) => {
+      if (e.target === quizModal) {
+        window.speechSynthesis.cancel();
+        quizModal.classList.remove("open");
+      }
     });
 
     filterButtons.forEach(btn => {
